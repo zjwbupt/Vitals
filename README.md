@@ -12,15 +12,11 @@ CPU usage and memory pressure in your Mac's menu bar. Click for history, per-cor
 
 ## Install
 
-Requires macOS 26 or later and Xcode 26 or later.
+Requires macOS 26 or later, on Apple silicon or Intel.
 
-```sh
-git clone https://github.com/zjwbupt/Vitals.git
-cd Vitals
-./build.sh --install
-```
-
-This builds Vitals, copies it to Applications and opens it.
+1. **[Download Vitals.dmg](https://github.com/zjwbupt/Vitals/releases/latest/download/Vitals.dmg)**, open it, and drag Vitals to Applications.
+2. Open Vitals. macOS blocks it the first time because it isn't notarized by Apple. Click **Done**.
+3. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**. You only do this once.
 
 ## Use
 
@@ -29,3 +25,13 @@ This builds Vitals, copies it to Applications and opens it.
 - **Click the power button** to quit.
 
 App CPU percentages are a share of the whole Mac, so they read lower than in Activity Monitor.
+
+## Build from source
+
+With Xcode 26 or later, this builds Vitals, copies it to Applications and opens it:
+
+```sh
+git clone https://github.com/zjwbupt/Vitals.git
+cd Vitals
+./build.sh --install
+```

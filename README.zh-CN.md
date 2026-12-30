@@ -12,15 +12,11 @@
 
 ## 安装
 
-需要 macOS 26 和 Xcode 26 或更高版本。
+需要 macOS 26 或更高版本，支持 Apple 芯片和 Intel。
 
-```sh
-git clone https://github.com/zjwbupt/Vitals.git
-cd Vitals
-./build.sh --install
-```
-
-脚本会编译 Vitals，把它装到“应用程序”并打开。
+1. **[下载 Vitals.dmg](https://github.com/zjwbupt/Vitals/releases/latest/download/Vitals.dmg)**，打开后把 Vitals 拖到“应用程序”。
+2. 打开 Vitals。它没有经过 Apple 公证，所以第一次会被 macOS 拦下，点“完成”。
+3. 打开“系统设置 → 隐私与安全性”，往下滚动，点“仍要打开”。只需操作一次。
 
 ## 使用
 
@@ -29,3 +25,13 @@ cd Vitals
 - **点击电源按钮**：退出。
 
 App 的 CPU 百分比以整机为 100%，所以会比“活动监视器”里的数字小。
+
+## 从源码编译
+
+需要 Xcode 26 或更高版本。以下命令会编译 Vitals，把它装到“应用程序”并打开：
+
+```sh
+git clone https://github.com/zjwbupt/Vitals.git
+cd Vitals
+./build.sh --install
+```
