@@ -6,9 +6,13 @@
 
 在 Mac 菜单栏显示 CPU 占用、内存压力和网速。点开可以看历史曲线、每个核心的负载、内存构成和占用最高的 App。
 
+<img src="docs/menubar.zh-CN.png" width="610" alt="Vitals 在菜单栏上的三种样式：数值、量表、图表">
+
+*三种菜单栏样式。*
+
 <img src="docs/classic.zh-CN.png" width="300" alt="经典外观：亚麻布底纹上的镀铬表盘"> <img src="docs/modern.zh-CN.png" width="300" alt="现代外观：简洁的图表和数字">
 
-*“经典”和“现代”两种外观，图中为示例数据。*
+*两种面板外观：“经典”和“现代”。图中均为示例数据。*
 
 ## 安装
 

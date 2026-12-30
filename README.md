@@ -6,9 +6,13 @@
 
 CPU usage, memory pressure and network speed in your Mac's menu bar. Click for history, per-core load, memory breakdown and top apps.
 
+<img src="docs/menubar.png" width="610" alt="Vitals in the menu bar in three styles: Numbers, Gauges and Graph">
+
+*Three menu bar styles.*
+
 <img src="docs/classic.png" width="300" alt="Classic look: chrome dials on dark linen"> <img src="docs/modern.png" width="300" alt="Modern look: clean charts and numbers">
 
-*Classic and Modern looks, shown with sample data.*
+*Two panel looks: Classic and Modern. All images use sample data.*
 
 ## Install
 
