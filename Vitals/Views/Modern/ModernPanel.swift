@@ -11,6 +11,8 @@ struct ModernPanel: View {
             Divider()
             MemorySection(memory: readings.memory, history: readings.memoryHistory)
             Divider()
+            NetworkSection(rate: readings.network, history: readings.networkHistory)
+            Divider()
             AppsSection(apps: apps, hasCPU: hasAppCPU)
             Divider()
             PanelFooter()

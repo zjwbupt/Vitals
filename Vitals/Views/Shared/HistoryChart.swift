@@ -10,11 +10,6 @@ struct HistoryChart: View {
 
     @State private var hoveredID: Int?
 
-    private var domain: ClosedRange<Double> {
-        let last = Double(points.last?.id ?? 0)
-        return (last - Double(SystemMonitor.historyLength) + 0.5)...(last + 0.5)
-    }
-
     private var hovered: HistoryPoint? {
         points.first { $0.id == hoveredID }
     }
@@ -31,7 +26,7 @@ struct HistoryChart: View {
                 .accessibilityLabel(Text(point.date, format: .dateTime.hour().minute().second()))
                 .accessibilityValue(Text(point.value, format: .wholePercent))
         }
-        .chartXScale(domain: domain)
+        .chartXScale(domain: HistoryDomain.range(endingAt: points.last?.id))
         .chartYScale(domain: 0...1)
         .chartXAxis(.hidden)
         .chartYAxis {
@@ -39,38 +34,13 @@ struct HistoryChart: View {
                 AxisGridLine().foregroundStyle(.quaternary)
             }
         }
-        .chartOverlay { chart in
-            GeometryReader { geometry in
-                Rectangle()
-                    .fill(.clear)
-                    .contentShape(.rect)
-                    .onContinuousHover { phase in
-                        hoveredID = switch phase {
-                        case .active(let location): id(at: location, chart: chart, geometry: geometry)
-                        case .ended: nil
-                        }
-                    }
-            }
-        }
+        .sampleHover($hoveredID)
         .overlay(alignment: .topLeading) {
             if let hovered {
-                Text("\(hovered.date.formatted(date: .omitted, time: .standard)) · \(hovered.value.formatted(.wholePercent))")
-                    .font(.caption2.weight(.medium))
-                    .monospacedDigit()
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(.background, in: .capsule)
-                    .padding(2)
-                    .allowsHitTesting(false)
+                HoverBubble(text: "\(hovered.date.formatted(date: .omitted, time: .standard)) · \(hovered.value.formatted(.wholePercent))")
             }
         }
         .frame(height: height)
         .accessibilityLabel(title)
-    }
-
-    private func id(at location: CGPoint, chart: ChartProxy, geometry: GeometryProxy) -> Int? {
-        guard let frame = chart.plotFrame,
-              let x: Double = chart.value(atX: location.x - geometry[frame].minX) else { return nil }
-        return Int(x.rounded())
     }
 }

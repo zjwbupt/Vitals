@@ -5,6 +5,7 @@ struct SettingsView: View {
     @AppStorage(PreferenceKey.style) private var style = MenuBarStyle.values
     @AppStorage(PreferenceKey.showsCPU) private var showsCPU = true
     @AppStorage(PreferenceKey.showsMemory) private var showsMemory = true
+    @AppStorage(PreferenceKey.showsNetwork) private var showsNetwork = true
     @AppStorage(PreferenceKey.skin) private var skin = PanelSkin.classic
     @AppStorage(PreferenceKey.interval) private var interval = 2
 
@@ -17,9 +18,11 @@ struct SettingsView: View {
                 .pickerStyle(.segmented)
                 // At least one stays on, or there would be nothing left to click.
                 Toggle("Show CPU", isOn: $showsCPU)
-                    .disabled(!showsMemory)
+                    .disabled(!showsMemory && !showsNetwork)
                 Toggle("Show memory pressure", isOn: $showsMemory)
-                    .disabled(!showsCPU)
+                    .disabled(!showsCPU && !showsNetwork)
+                Toggle("Show network speed", isOn: $showsNetwork)
+                    .disabled(!showsCPU && !showsMemory)
             }
             Section("Panel") {
                 Picker("Appearance", selection: $skin) {

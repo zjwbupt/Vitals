@@ -8,11 +8,16 @@
 
 /* Begin PBXBuildFile section */
 		0B579AAEC62898A53D260E7A /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C46C88AA551E5290B385F4DB /* AppIcon.icon */; };
+		10C7F648066EF66B1BB0A838 /* SampleHover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CBFD778606FCFD159966BC2 /* SampleHover.swift */; };
 		1903B7D5874F773D3481A451 /* AppNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40D876D5E4E8B8C12AC1717 /* AppNames.swift */; };
+		37E17644D1477E883FDAC46E /* NetworkChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17B2D35B97C278FE70B590A7 /* NetworkChart.swift */; };
 		3E10AB5197BDC8BA3011FAE1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D3BE5CFDD5A78506AC5BBBE /* SettingsView.swift */; };
 		4464F5DCCC1E6E4081FAB201 /* ModernPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64BB85F00D46B07EC4C8E2D6 /* ModernPanel.swift */; };
 		5B6DF81BE8D2CC87DD8C1B84 /* VitalsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281334DB58D1D40883CB564B /* VitalsApp.swift */; };
+		5D3F8C32CB7DFD7E9FC6CDC5 /* NetworkSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D998DF1403D36C14D3D433 /* NetworkSection.swift */; };
+		68DA33984D29EADC49E72EED /* ClassicNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8807A89D74CE0847A8C25EFB /* ClassicNetwork.swift */; };
 		74880DBE86F5B1EB246F4089 /* SystemMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A03371F60089E545718C73C6 /* SystemMonitor.swift */; };
+		790BDEE4403E3DE924BBAE04 /* NetworkSampler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D04595FDDF10D2CD33000DF /* NetworkSampler.swift */; };
 		89C8CFF876FCCBBCCE5F77AC /* HistoryChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = A69044DFE37347D735DE0FD6 /* HistoryChart.swift */; };
 		9D5BC85F8D477D1FCC3F967B /* WindowVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D6141022BE2E12062B1FAAF /* WindowVisibility.swift */; };
 		9D781A565CD2E5613D0D2B27 /* CPUSampler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FF0EC035F25576836E7A4C /* CPUSampler.swift */; };
@@ -43,10 +48,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0D04595FDDF10D2CD33000DF /* NetworkSampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkSampler.swift; sourceTree = "<group>"; };
+		17B2D35B97C278FE70B590A7 /* NetworkChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkChart.swift; sourceTree = "<group>"; };
 		27111A02316ED8F05F4FAFF7 /* PanelData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelData.swift; sourceTree = "<group>"; };
 		281334DB58D1D40883CB564B /* VitalsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VitalsApp.swift; sourceTree = "<group>"; };
 		28B688A25476BF08977C9AB3 /* VitalsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VitalsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A99219D6B7ED34F212D1707 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		3CBFD778606FCFD159966BC2 /* SampleHover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHover.swift; sourceTree = "<group>"; };
 		431341538C9EF2C897073DD0 /* ProcessSampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessSampler.swift; sourceTree = "<group>"; };
 		48BFF5EE82F7126430A486CD /* ClassicPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassicPanel.swift; sourceTree = "<group>"; };
 		48FF0EC035F25576836E7A4C /* CPUSampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPUSampler.swift; sourceTree = "<group>"; };
@@ -56,6 +64,7 @@
 		6180C27B0A7FBA32E3B6826E /* PanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelView.swift; sourceTree = "<group>"; };
 		64BB85F00D46B07EC4C8E2D6 /* ModernPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModernPanel.swift; sourceTree = "<group>"; };
 		64EE513FEEC985CD82C9F516 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		8807A89D74CE0847A8C25EFB /* ClassicNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassicNetwork.swift; sourceTree = "<group>"; };
 		8D3BE5CFDD5A78506AC5BBBE /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		8D6141022BE2E12062B1FAAF /* WindowVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowVisibility.swift; sourceTree = "<group>"; };
 		9C4737D28E2F4893CD78A3F7 /* DialGauge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialGauge.swift; sourceTree = "<group>"; };
@@ -63,6 +72,7 @@
 		A69044DFE37347D735DE0FD6 /* HistoryChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryChart.swift; sourceTree = "<group>"; };
 		B1DA480F30AE8D6E6ECEF5A3 /* MenuBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLabel.swift; sourceTree = "<group>"; };
 		C46C88AA551E5290B385F4DB /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		D4D998DF1403D36C14D3D433 /* NetworkSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkSection.swift; sourceTree = "<group>"; };
 		D77F50DA000ADE8CE62A4E8C /* PanelFooter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelFooter.swift; sourceTree = "<group>"; };
 		DE040B3B2E47241F49E92B45 /* AppsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppsSection.swift; sourceTree = "<group>"; };
 		F40D876D5E4E8B8C12AC1717 /* AppNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNames.swift; sourceTree = "<group>"; };
@@ -89,6 +99,7 @@
 			children = (
 				48FF0EC035F25576836E7A4C /* CPUSampler.swift */,
 				5BEECFB593CF289F55E88DE9 /* MemorySampler.swift */,
+				0D04595FDDF10D2CD33000DF /* NetworkSampler.swift */,
 				431341538C9EF2C897073DD0 /* ProcessSampler.swift */,
 			);
 			path = Sampling;
@@ -126,6 +137,7 @@
 			children = (
 				DE040B3B2E47241F49E92B45 /* AppsSection.swift */,
 				64BB85F00D46B07EC4C8E2D6 /* ModernPanel.swift */,
+				D4D998DF1403D36C14D3D433 /* NetworkSection.swift */,
 				D77F50DA000ADE8CE62A4E8C /* PanelFooter.swift */,
 			);
 			path = Modern;
@@ -144,6 +156,7 @@
 			isa = PBXGroup;
 			children = (
 				F677D515820E514A560DE374 /* ClassicMaterials.swift */,
+				8807A89D74CE0847A8C25EFB /* ClassicNetwork.swift */,
 				48BFF5EE82F7126430A486CD /* ClassicPanel.swift */,
 				9C4737D28E2F4893CD78A3F7 /* DialGauge.swift */,
 			);
@@ -175,7 +188,9 @@
 			children = (
 				F40D876D5E4E8B8C12AC1717 /* AppNames.swift */,
 				A69044DFE37347D735DE0FD6 /* HistoryChart.swift */,
+				17B2D35B97C278FE70B590A7 /* NetworkChart.swift */,
 				27111A02316ED8F05F4FAFF7 /* PanelData.swift */,
+				3CBFD778606FCFD159966BC2 /* SampleHover.swift */,
 				5D8EE8F2E995DB2DCB96273C /* Theme.swift */,
 				8D6141022BE2E12062B1FAAF /* WindowVisibility.swift */,
 			);
@@ -288,17 +303,22 @@
 				EACDD22316C0ADDFA8C3F0D6 /* AppsSection.swift in Sources */,
 				9D781A565CD2E5613D0D2B27 /* CPUSampler.swift in Sources */,
 				E24FA0A81AA13C062C771851 /* ClassicMaterials.swift in Sources */,
+				68DA33984D29EADC49E72EED /* ClassicNetwork.swift in Sources */,
 				B3E1DDD26EEA5A49088E4498 /* ClassicPanel.swift in Sources */,
 				A07C85EA22585EA1D7DBDDCB /* DialGauge.swift in Sources */,
 				89C8CFF876FCCBBCCE5F77AC /* HistoryChart.swift in Sources */,
 				A2E9BD593BF23EEA630A353C /* MemorySampler.swift in Sources */,
 				E8CB473F809F64BB12B56D95 /* MenuBarLabel.swift in Sources */,
 				4464F5DCCC1E6E4081FAB201 /* ModernPanel.swift in Sources */,
+				37E17644D1477E883FDAC46E /* NetworkChart.swift in Sources */,
+				790BDEE4403E3DE924BBAE04 /* NetworkSampler.swift in Sources */,
+				5D3F8C32CB7DFD7E9FC6CDC5 /* NetworkSection.swift in Sources */,
 				D86F9549EB686093F5AACA48 /* PanelData.swift in Sources */,
 				CE60C8693267BCF9A22B160C /* PanelFooter.swift in Sources */,
 				B2AAEAB72A36CC5613957533 /* PanelView.swift in Sources */,
 				F528F79F9971B8E5C2EFF1ED /* Preferences.swift in Sources */,
 				D595F80FF4EEE7E5EA9978A7 /* ProcessSampler.swift in Sources */,
+				10C7F648066EF66B1BB0A838 /* SampleHover.swift in Sources */,
 				3E10AB5197BDC8BA3011FAE1 /* SettingsView.swift in Sources */,
 				74880DBE86F5B1EB246F4089 /* SystemMonitor.swift in Sources */,
 				B6797C29BC0AD052080EC85B /* Theme.swift in Sources */,
@@ -393,7 +413,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -406,7 +426,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -477,7 +497,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -496,7 +516,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

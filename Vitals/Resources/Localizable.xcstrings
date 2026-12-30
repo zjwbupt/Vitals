@@ -42,12 +42,12 @@
         }
       }
     },
-    "CPU %@, memory pressure %@": {
+    "CPU %@, memory pressure %@, download %@, upload %@": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "CPU %1$@，内存压力 %2$@"
+            "value": "CPU %1$@，内存压力 %2$@，下载 %3$@，上传 %4$@"
           }
         }
       }
@@ -108,6 +108,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "严重"
+          }
+        }
+      }
+    },
+    "Download": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载"
+          }
+        }
+      }
+    },
+    "Download %@, upload %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载 %1$@，上传 %2$@"
           }
         }
       }
@@ -222,6 +242,16 @@
         }
       }
     },
+    "Network": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络"
+          }
+        }
+      }
+    },
     "Normal": {
       "localizations": {
         "zh-Hans": {
@@ -332,6 +362,16 @@
         }
       }
     },
+    "Show network speed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示网速"
+          }
+        }
+      }
+    },
     "Sort By": {
       "localizations": {
         "zh-Hans": {
@@ -378,6 +418,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "占用最高"
+          }
+        }
+      }
+    },
+    "Upload": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传"
           }
         }
       }

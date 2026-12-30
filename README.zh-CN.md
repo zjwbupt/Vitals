@@ -4,7 +4,7 @@
 
 [English](README.md) | **简体中文**
 
-在 Mac 菜单栏显示 CPU 占用和内存压力。点开可以看历史曲线、每个核心的负载、内存构成和占用最高的 App。
+在 Mac 菜单栏显示 CPU 占用、内存压力和网速。点开可以看历史曲线、每个核心的负载、内存构成和占用最高的 App。
 
 <img src="docs/classic.zh-CN.png" width="300" alt="经典外观：亚麻布底纹上的镀铬表盘"> <img src="docs/modern.zh-CN.png" width="300" alt="现代外观：简洁的图表和数字">
 

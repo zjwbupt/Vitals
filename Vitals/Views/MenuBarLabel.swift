@@ -7,15 +7,16 @@ struct MenuBarLabel: View {
     @AppStorage(PreferenceKey.style) private var style = MenuBarStyle.values
     @AppStorage(PreferenceKey.showsCPU) private var showsCPU = true
     @AppStorage(PreferenceKey.showsMemory) private var showsMemory = true
+    @AppStorage(PreferenceKey.showsNetwork) private var showsNetwork = true
 
     var body: some View {
-        Image(nsImage: MenuBarRenderer(style: style, items: items).image())
+        Image(nsImage: MenuBarRenderer(style: style, items: items, network: network).image())
             .accessibilityLabel(Text(description))
     }
 
     private var items: [MenuBarRenderer.Item] {
         var result: [MenuBarRenderer.Item] = []
-        if showsCPU || !showsMemory {
+        if showsCPU || !(showsMemory || showsNetwork) {
             result.append(.init(label: "CPU", value: monitor.current.cpu.load.total,
                                 history: style == .graph ? monitor.current.cpuHistory.map(\.value) : []))
         }
@@ -27,10 +28,19 @@ struct MenuBarLabel: View {
         return result
     }
 
+    private var network: MenuBarRenderer.Network? {
+        guard showsNetwork else { return nil }
+        let history = style == .graph ? monitor.current.networkHistory : []
+        let peak = history.peak
+        return .init(rate: monitor.current.network,
+                     history: history.map { max($0.rate.down, $0.rate.up) / peak })
+    }
+
     private var description: String {
         let cpu = monitor.current.cpu.load.total.formatted(.wholePercent)
         let memory = monitor.current.memory.pressure.formatted(.wholePercent)
-        return String(localized: "CPU \(cpu), memory pressure \(memory)")
+        let network = monitor.current.network
+        return String(localized: "CPU \(cpu), memory pressure \(memory), download \(network.downText), upload \(network.upText)")
     }
 }
 
@@ -44,8 +54,15 @@ struct MenuBarRenderer {
         var isAlerting = false
     }
 
+    struct Network {
+        let rate: NetworkRate
+        /// Busier direction of each sample, relative to the recent peak.
+        var history: [Double] = []
+    }
+
     let style: MenuBarStyle
     let items: [Item]
+    var network: Network?
 
     private static let height: CGFloat = 22
     private static let spacing: CGFloat = 7
@@ -62,6 +79,18 @@ struct MenuBarRenderer {
     /// Reserved for the widest value, so the item never shifts its neighbours.
     private static let textWidth = ceil(("100%" as NSString).size(withAttributes: valueAttributes).width)
 
+    private static let arrowWidth: CGFloat = 9
+    private static let rateAttributes: [NSAttributedString.Key: Any] = [
+        .font: NSFont.monospacedDigitSystemFont(ofSize: 9, weight: .medium),
+    ]
+    private static let rateWidth = arrowWidth + ceil(["999 KB/s", "99.9 MB/s"].map {
+        ($0 as NSString).size(withAttributes: rateAttributes).width
+    }.max() ?? 0)
+
+    private var networkWidth: CGFloat {
+        style == .graph ? Self.rateWidth + 4 + Self.graphSize.width : Self.rateWidth
+    }
+
     private var itemWidth: CGFloat {
         switch style {
         case .values: Self.textWidth
@@ -71,11 +100,15 @@ struct MenuBarRenderer {
     }
 
     func image() -> NSImage {
-        let count = CGFloat(items.count)
-        let size = CGSize(width: count * itemWidth + (count - 1) * Self.spacing + 2 * Self.inset, height: Self.height)
+        let widths = items.map { _ in itemWidth } + (network == nil ? [] : [networkWidth])
+        let width = widths.reduce(0, +) + CGFloat(max(widths.count - 1, 0)) * Self.spacing
+        let size = CGSize(width: width + 2 * Self.inset, height: Self.height)
         let image = NSImage(size: size, flipped: false) { _ in
             for (index, item) in items.enumerated() {
                 draw(item, x: Self.inset + CGFloat(index) * (itemWidth + Self.spacing))
+            }
+            if let network {
+                draw(network, x: Self.inset + CGFloat(items.count) * (itemWidth + Self.spacing))
             }
             return true
         }
@@ -105,6 +138,16 @@ struct MenuBarRenderer {
             drawText(item, x: x)
             drawGraph(item.history, x: x + Self.textWidth + 3)
         }
+    }
+
+    private func draw(_ network: Network, x: CGFloat) {
+        NSColor.black.set()
+        for (arrow, text, y) in [("↑", network.rate.upText, 11.0), ("↓", network.rate.downText, 0.5)] {
+            (arrow as NSString).draw(at: CGPoint(x: x, y: y), withAttributes: Self.rateAttributes)
+            let width = (text as NSString).size(withAttributes: Self.rateAttributes).width
+            (text as NSString).draw(at: CGPoint(x: x + Self.rateWidth - width, y: y), withAttributes: Self.rateAttributes)
+        }
+        if style == .graph { drawGraph(network.history, x: x + Self.rateWidth + 4) }
     }
 
     private func drawText(_ item: Item, x: CGFloat) {

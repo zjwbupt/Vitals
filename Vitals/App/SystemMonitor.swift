@@ -8,11 +8,19 @@ struct HistoryPoint: Identifiable, Equatable {
     var level = PressureLevel.normal
 }
 
+struct NetworkPoint: Identifiable, Equatable {
+    let id: Int
+    let date: Date
+    let rate: NetworkRate
+}
+
 struct Readings: Equatable {
     var cpu = CPUSnapshot()
     var memory = MemorySnapshot()
+    var network = NetworkRate()
     var cpuHistory: [HistoryPoint] = []
     var memoryHistory: [HistoryPoint] = []
+    var networkHistory: [NetworkPoint] = []
 }
 
 /// Owns the sampling loops and the state every view reads.
@@ -29,6 +37,7 @@ final class SystemMonitor {
     private(set) var hasAppCPU = false
 
     @ObservationIgnored private var cpuSampler = CPUSampler()
+    @ObservationIgnored private var networkSampler = NetworkSampler()
     @ObservationIgnored private let memorySampler = MemorySampler()
     @ObservationIgnored private let processSampler = ProcessSampler()
     @ObservationIgnored private var tick = 0
@@ -36,6 +45,7 @@ final class SystemMonitor {
 
     init() {
         _ = cpuSampler.sample()
+        _ = networkSampler.sample()
         refresh()
         Task { [weak self] in
             // A short first window, so the menu bar shows a real number almost at once.
@@ -61,11 +71,16 @@ final class SystemMonitor {
             append(HistoryPoint(id: tick, date: .now, value: sample.pressure, level: sample.level),
                    to: &next.memoryHistory)
         }
+        // The first window is a few microseconds long, far too short for a meaningful rate.
+        if tick > 1, let sample = networkSampler.sample() {
+            next.network = sample
+            append(NetworkPoint(id: tick, date: .now, rate: sample), to: &next.networkHistory)
+        }
         current = next
         if isPanelOpen { panel = next }
     }
 
-    private func append(_ point: HistoryPoint, to history: inout [HistoryPoint]) {
+    private func append<Point>(_ point: Point, to history: inout [Point]) {
         history.append(point)
         if history.count > Self.historyLength { history.removeFirst() }
     }

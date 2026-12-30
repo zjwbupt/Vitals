@@ -17,6 +17,7 @@ struct ClassicPanel: View {
                 }
                 CoreLights(clusters: readings.cpu.clusters)
                 ClassicMemory(memory: readings.memory)
+                ClassicNetwork(rate: readings.network, history: readings.networkHistory)
                 ClassicApps(apps: apps, hasCPU: hasAppCPU)
             }
             .padding(12)

@@ -32,6 +32,7 @@ enum PreferenceKey {
     static let style = "menuBarStyle"
     static let showsCPU = "showsCPU"
     static let showsMemory = "showsMemory"
+    static let showsNetwork = "showsNetwork"
     static let interval = "refreshInterval"
     static let processSort = "processSort"
 }

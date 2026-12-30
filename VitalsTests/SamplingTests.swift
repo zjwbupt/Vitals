@@ -77,4 +77,21 @@ struct SamplingTests {
         #expect(monitor.panel == frozen)
         #expect(monitor.current != frozen)
     }
+
+    @Test func networkRateSurvivesWrapAndReset() throws {
+        let wrap: UInt64 = 1 << 32
+        let old = ["en0": InterfaceCounters(received: wrap - 1000, sent: 500),
+                   "en1": InterfaceCounters(received: 900_000, sent: 900_000)]
+        let new = ["en0": InterfaceCounters(received: 3000, sent: 2500),   // received wrapped
+                   "en1": InterfaceCounters(received: 0, sent: 0),         // interface was reset
+                   "en5": InterfaceCounters(received: 7_000, sent: 7_000)] // just plugged in
+        let rate = try #require(NetworkSampler.rate(from: old, to: new, elapsed: 2))
+        #expect(rate == NetworkRate(down: 2000, up: 1000))
+    }
+
+    @MainActor @Test(arguments: [(0, "0 KB/s"), (842_400, "842 KB/s"), (999_600, "1.0 MB/s"),
+                                 (12_440_000, "12.4 MB/s"), (99_960_000, "100 MB/s"), (1_260_000_000, "1.3 GB/s")])
+    func networkRateText(bytes: Double, expected: String) {
+        #expect(NetworkRate.text(bytes) == expected)
+    }
 }
